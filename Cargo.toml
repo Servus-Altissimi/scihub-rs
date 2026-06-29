@@ -1,0 +1,44 @@
+[package]
+name = "scihub-rs"
+version = "0.1.0"
+edition = "2024"
+description = "Async Sci-Hub client: search Google Scholar and fetch/download papers by DOI, PMID, or URL"
+authors = ["Servus Altissimi"]
+license = "MIT"
+repository = "https://github.com/Servus-Altissimi/scihub-rs"
+readme = "README.md"
+
+[lib]
+name = "scihub"
+path = "src/lib.rs"
+
+[dependencies]
+reqwest = { version = "0.13.4", default-features = false, features = ["rustls", "socks", "gzip"] }
+scraper = "0.27"
+url = "2.5"
+regex = "1.12"
+md-5 = "0.11"
+hex = "0.4"
+async-trait = { version = "0.1", optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", optional = true }
+quick-xml = { version = "0.36", optional = true }
+futures = { version = "0.3", optional = true }
+fastrand = "2.4"
+thiserror = "2.0"
+tokio = { version = "1.52", features = ["macros", "rt-multi-thread"] }
+
+[features]
+default = ["providers"]
+providers = ["reqwest/query", "reqwest/charset", "dep:async-trait", "dep:serde", "dep:serde_json", "dep:quick-xml", "dep:futures"]
+
+[dev-dependencies]
+tokio = { version = "1.52", features = ["macros", "rt-multi-thread", "fs"] }
+
+[[example]]
+name = "fetch_doi"
+path = "examples/fetch_doi.rs"
+
+[[example]]
+name = "search"
+path = "examples/search.rs"
